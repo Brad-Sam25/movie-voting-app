@@ -1,0 +1,7 @@
+# Environment
+.env
+
+# OS and Editor
+.DS_Store
+.vscode/
+.idea/
