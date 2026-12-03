@@ -1,6 +1,3 @@
-CREATE DATABASE IF NOT EXISTS movie_voting;
-USE movie_voting;
-
 CREATE TABLE users (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL,
