@@ -1,2 +1,14 @@
 # movie-voting-app
 Vote on movies that you like or dislike
+
+# Setup
+Copy the contents of `.env.example` into a `.env` file and then in terminal run `docker compose up --build` at the root of the project. Finally you can navigate to `http://localhost:<APP_PORT>`.
+
+# Achitecture
+I decided to go with the MVC architecture because I was most familiar with it (through my use of laravel). The MVC design pattern separates an apps concerns into Model (retireves, updates, deletes, or reads data from the db), Views (Renders the UI) Controllers (receives the request from the client and dicates which model to send the request to and what view to send back to the client)
+
+# Extra Notes
+- The decision to add the bootstrap file aided alot in the issue with re-instantiating the PDO connection in the Movie and Vote models. With that addition, only one single PDO connection is injected
+- The decision for the unique `user_id` and `movie_id` constraint aided in avoiding duplicate entries in db after a user changes a vote
+- The `FallbackResource` in the `.htaccess` was introduced for the apache url issue. My route `/votes` is not a file so Apache returns it own 404
+- I didn't see any asks for auth so I left it out and just default the votes to user 1
