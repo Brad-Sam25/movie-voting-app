@@ -1,8 +1,12 @@
-# movie-voting-app
-Vote on movies that you like or dislike
+# Movie Voting App
+Small PHP & MySQL app for voting "thumbs up" or "thumbs down" on movies. No PHP or JS frameworks used and votes are submitted via AJAX
 
 # Setup
-Copy the contents of `.env.example` into a `.env` file and then in terminal run `docker compose up --build` at the root of the project. Finally you can navigate to `http://localhost:<APP_PORT>`.
+1. Copy the contents of `.env.example` into a `.env` file and fill values 
+2. Run `docker compose up --build` from the root of the project.
+3. Finally you can navigate to `http://localhost:<APP_PORT>`.
+
+The schema and seed data load automatically the first time the db starts. If you ever need to reset the db just run `docker compose down -v`
 
 # Achitecture
 I decided to go with the MVC architecture because I was most familiar with it (through my use of laravel). The MVC design pattern separates an apps concerns into Model (retrieves, updates, deletes, or reads data from the db), Views (Renders the UI) Controllers (receives the request from the client and dictates which model to send the request to and what view to send back to the client)
