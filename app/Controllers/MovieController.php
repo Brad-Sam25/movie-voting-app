@@ -1,16 +1,11 @@
 <?php
 
-require __DIR__ . '/../Database/Database.php';
-require __DIR__ . '/../Models/Movie.php';
-
 class MovieController {
     private Movie $movieModel;
 
-    public function __construct()
+    public function __construct(Movie $movieModel)
     {
-        $db = new Database();
-
-        $this->movieModel = new Movie($db->getConnection());
+        $this->movieModel = $movieModel;
     }
 
     public function index()
