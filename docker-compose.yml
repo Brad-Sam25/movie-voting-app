@@ -6,6 +6,7 @@ services:
     volumes:
       - ./public:/var/www/html
       - ./app:/var/www/app
+      - ./views:/var/www/views
     environment:
       DB_HOST: db
       MYSQL_DATABASE: ${MYSQL_DATABASE}
