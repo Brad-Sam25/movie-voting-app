@@ -31,15 +31,14 @@ class Router
 
         $path = parse_url($uri, PHP_URL_PATH);
 
-        $matched = false;
-        $alloweMethods = [];
+        $allowedMethods = [];
 
         foreach($this->routes as $route) {
             if($route['uri'] !== $path) {
                 continue;
             }
 
-            $allowedMethods[] = $method;
+            $allowedMethods[] = $route['method'];
 
             if($route['method'] === $method) {
                 $args = [];
