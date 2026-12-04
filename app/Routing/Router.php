@@ -32,14 +32,14 @@ class Router
         $path = parse_url($uri, PHP_URL_PATH);
 
         $matched = false;
-        $givenMethods = [];
+        $alloweMethods = [];
 
         foreach($this->routes as $route) {
             if($route['uri'] !== $path) {
                 continue;
             }
 
-            $givenMethods[] = $method;
+            $allowedMethods[] = $method;
 
             if($route['method'] === $method) {
                 $args = [];
@@ -61,7 +61,9 @@ class Router
             }
         }
         
-        if(!empty($givenMethods)) {
+        if(!empty($allowedMethods)) {
+            // HTTP says a 405 must include an Allow Header
+            header('Allow: ' . implode((', ', $allowedMethods)));
             http_response_code(405);
             return;
         }

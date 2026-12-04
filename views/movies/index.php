@@ -11,6 +11,7 @@
 </head>
 <body>
     <main>
+        <?php if(empty($movies)):  ?> <p>No movies yet</p> <?php endif; ?>
         <?php foreach ($movies as $movie): ?>
             <article class="movie-card" data-movie-id="<?= (int) $movie['id'] ?>">
                 <h2>

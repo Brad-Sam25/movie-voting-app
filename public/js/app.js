@@ -1,10 +1,9 @@
 $(function() {
     $('.vote-btn').on('click', function() {
-        console.log("The button was clicked!!")
-        let $button = $(this);
-        let $movie = $button.closest('.movie-card');
-        let $error = $movie.find('.vote-error');
-        let $buttons = $movie.find('.vote-btn');
+        const $button = $(this);
+        const $movie = $button.closest('.movie-card');
+        const $error = $movie.find('.vote-error');
+        const $buttons = $movie.find('.vote-btn');
 
         $buttons.prop('disabled', true);
         $error.prop('hidden', true).text('');
@@ -23,7 +22,7 @@ $(function() {
             $movie.find('.thumbs-down').text(response.thumbs_down);
         })
         .fail(function (xhr) {
-            let message = (xhr.responseJSON && xhr.responseJSON.error) || 'Something went wrong.';
+            const message = (xhr.responseJSON && xhr.responseJSON.error) || 'Something went wrong.';
             $error.text(message).prop('hidden', false);
         })
         .always(function () {
