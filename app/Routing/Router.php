@@ -63,7 +63,7 @@ class Router
         
         if(!empty($allowedMethods)) {
             // HTTP says a 405 must include an Allow Header
-            header('Allow: ' . implode((', ', $allowedMethods)));
+            header('Allow: ' . implode(', ', $allowedMethods));
             http_response_code(405);
             return;
         }
